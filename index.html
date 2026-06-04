@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meta Campaign Creator - Interactive Prototype</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <svg width="32" height="32" viewBox="0 0 32 32">
+                        <path fill="#1877F2" d="M32 16c0-8.837-7.163-16-16-16S0 7.163 0 16c0 7.986 5.851 14.605 13.5 15.805V20.625H9.437V16H13.5v-3.525c0-4.01 2.389-6.225 6.043-6.225 1.75 0 3.582.313 3.582.313v3.937h-2.018c-1.988 0-2.607 1.234-2.607 2.5V16h4.438l-.709 4.625H18.5v11.18C26.149 30.605 32 23.986 32 16z"/>
+                    </svg>
+                    <h1>Meta Campaign Creator</h1>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-secondary">Save Draft</button>
+                    <button class="btn-primary" id="publishBtn" disabled>Publish Campaign</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Progress Indicator -->
+        <div class="progress-bar">
+            <div class="progress-step active" data-step="1">
+                <div class="step-circle">1</div>
+                <span>Campaign Brief</span>
+            </div>
+            <div class="progress-line"></div>
+            <div class="progress-step" data-step="2">
+                <div class="step-circle">2</div>
+                <span>Audience</span>
+            </div>
+            <div class="progress-line"></div>
+            <div class="progress-step" data-step="3">
+                <div class="step-circle">3</div>
+                <span>Creatives</span>
+            </div>
+            <div class="progress-line"></div>
+            <div class="progress-step" data-step="4">
+                <div class="step-circle">4</div>
+                <span>Preview & Launch</span>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Step 1: Campaign Brief -->
+            <section class="step-content active" id="step1">
+                <h2>Campaign Brief</h2>
+                <div class="form-section">
+                    <div class="form-group">
+                        <label>Campaign Name *</label>
+                        <input type="text" id="campaignName" placeholder="Enter campaign name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Campaign Objective *</label>
+                        <div class="objective-grid">
+                            <div class="objective-card" data-objective="awareness">
+                                <div class="objective-icon">👁️</div>
+                                <h3>Awareness</h3>
+                                <p>Reach people most likely to remember your ads</p>
+                                <ul>
+                                    <li>Brand awareness</li>
+                                    <li>Reach</li>
+                                </ul>
+                            </div>
+                            <div class="objective-card" data-objective="consideration">
+                                <div class="objective-icon">💭</div>
+                                <h3>Consideration</h3>
+                                <p>Get people to engage with your business</p>
+                                <ul>
+                                    <li>Traffic</li>
+                                    <li>Engagement</li>
+                                    <li>Video views</li>
+                                    <li>Lead generation</li>
+                                </ul>
+                            </div>
+                            <div class="objective-card" data-objective="conversion">
+                                <div class="objective-icon">🎯</div>
+                                <h3>Conversion</h3>
+                                <p>Encourage people to take action</p>
+                                <ul>
+                                    <li>Conversions</li>
+                                    <li>Catalog sales</li>
+                                    <li>Store traffic</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Budget & Schedule *</label>
+                        <div class="budget-container">
+                            <div class="budget-option">
+                                <input type="radio" name="budgetType" value="daily" id="dailyBudget" checked>
+                                <label for="dailyBudget">Daily Budget</label>
+                                <input type="number" id="dailyAmount" placeholder="$50.00" min="1">
+                            </div>
+                            <div class="budget-option">
+                                <input type="radio" name="budgetType" value="lifetime" id="lifetimeBudget">
+                                <label for="lifetimeBudget">Lifetime Budget</label>
+                                <input type="number" id="lifetimeAmount" placeholder="$1,000.00" min="1">
+                            </div>
+                        </div>
+                        <div class="date-range">
+                            <div>
+                                <label>Start Date</label>
+                                <input type="date" id="startDate">
+                            </div>
+                            <div>
+                                <label>End Date (Optional)</label>
+                                <input type="date" id="endDate">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn-primary btn-next" onclick="nextStep()">Next: Audience</button>
+            </section>
+
+            <!-- Step 2: Audience -->
+            <section class="step-content" id="step2">
+                <h2>Define Your Audience</h2>
+                <div class="form-section">
+                    <div class="audience-tabs">
+                        <button class="tab-btn active" data-tab="saved">Saved Audiences</button>
+                        <button class="tab-btn" data-tab="create">Create New</button>
+                        <button class="tab-btn" data-tab="lookalike">Lookalike</button>
+                    </div>
+
+                    <!-- Saved Audiences Tab -->
+                    <div class="tab-content active" id="saved-tab">
+                        <div class="saved-audiences">
+                            <div class="audience-item">
+                                <input type="checkbox" id="aud1">
+                                <label for="aud1">
+                                    <div class="audience-info">
+                                        <h4>Fashion Enthusiasts 25-45</h4>
+                                        <p>US, Canada | 2.5M - 3.2M people</p>
+                                        <span class="tag">Interests: Fashion, Shopping</span>
+                                    </div>
+                                </label>
+                            </div>
+                            <div class="audience-item">
+                                <input type="checkbox" id="aud2">
+                                <label for="aud2">
+                                    <div class="audience-info">
+                                        <h4>Tech Early Adopters</h4>
+                                        <p>Global | 5.8M - 6.5M people</p>
+                                        <span class="tag">Interests: Technology, Innovation</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Create New Tab -->
+                    <div class="tab-content" id="create-tab">
+                        <div class="form-group">
+                            <label>Location</label>
+                            <input type="text" placeholder="Add countries, regions, or cities" id="location">
+                            <div class="location-chips">
+                                <span class="chip">United States <button>×</button></span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Age</label>
+                            <div class="age-range">
+                                <input type="number" value="18" min="13" max="65" id="minAge">
+                                <span>to</span>
+                                <input type="number" value="65" min="13" max="65" id="maxAge">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Gender</label>
+                            <select id="gender">
+                                <option>All</option>
+                                <option>Male</option>
+                                <option>Female</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Detailed Targeting</label>
+                            <input type="text" placeholder="Add demographics, interests, or behaviors" id="interests">
+                            <div class="suggestions">
+                                <div class="suggestion-item">🎮 Gaming</div>
+                                <div class="suggestion-item">🏃 Fitness & Wellness</div>
+                                <div class="suggestion-item">🍽️ Food & Dining</div>
+                                <div class="suggestion-item">✈️ Travel</div>
+                            </div>
+                        </div>
+
+                        <div class="audience-estimate">
+                            <h4>Estimated Audience Size</h4>
+                            <div class="estimate-bar">
+                                <div class="estimate-fill" style="width: 60%"></div>
+                            </div>
+                            <p>4.2M - 5.8M people</p>
+                        </div>
+                    </div>
+
+                    <!-- Lookalike Tab -->
+                    <div class="tab-content" id="lookalike-tab">
+                        <div class="form-group">
+                            <label>Source Audience</label>
+                            <select id="sourceAudience">
+                                <option>Website visitors (last 30 days)</option>
+                                <option>Email subscribers</option>
+                                <option>App users</option>
+                                <option>Customer list</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Audience Size</label>
+                            <input type="range" min="1" max="10" value="3" id="lookalikeSize">
+                            <p>3% - Balanced (2M - 3M people)</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="btn-secondary" onclick="prevStep()">Back</button>
+                    <button class="btn-primary btn-next" onclick="nextStep()">Next: Creatives</button>
+                </div>
+            </section>
+
+            <!-- Step 3: Creatives -->
+            <section class="step-content" id="step3">
+                <h2>Add Creatives</h2>
+                <div class="form-section">
+                    <div class="creative-tabs">
+                        <button class="tab-btn active" data-tab="upload">Upload New</button>
+                        <button class="tab-btn" data-tab="library">Media Library</button>
+                        <button class="tab-btn" data-tab="generate">AI Generate</button>
+                    </div>
+
+                    <div class="tab-content active" id="upload-tab">
+                        <div class="upload-area" id="uploadArea">
+                            <div class="upload-icon">📁</div>
+                            <h3>Drag & Drop or Click to Upload</h3>
+                            <p>Supports: Images (JPG, PNG), Videos (MP4, MOV)</p>
+                            <p>Recommended: 1080x1080px for feed, 1080x1920px for stories</p>
+                            <input type="file" id="fileInput" accept="image/*,video/*" multiple hidden>
+                            <button class="btn-primary" onclick="document.getElementById('fileInput').click()">Choose Files</button>
+                        </div>
+
+                        <div class="uploaded-creatives" id="uploadedCreatives">
+                            <!-- Sample creatives will be added here -->
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="library-tab">
+                        <div class="media-library">
+                            <div class="media-item">
+                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Crect fill='%234267B2' width='200' height='200'/%3E%3Ctext fill='%23fff' font-size='20' x='50%25' y='50%25' text-anchor='middle' dy='.3em'%3EProduct 1%3C/text%3E%3C/svg%3E" alt="Product 1">
+                                <div class="media-checkbox">
+                                    <input type="checkbox">
+                                </div>
+                            </div>
+                            <div class="media-item">
+                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Crect fill='%2342B72A' width='200' height='200'/%3E%3Ctext fill='%23fff' font-size='20' x='50%25' y='50%25' text-anchor='middle' dy='.3em'%3EProduct 2%3C/text%3E%3C/svg%3E" alt="Product 2">
+                                <div class="media-checkbox">
+                                    <input type="checkbox">
+                                </div>
+                            </div>
+                            <div class="media-item">
+                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Crect fill='%23FF6B6B' width='200' height='200'/%3E%3Ctext fill='%23fff' font-size='20' x='50%25' y='50%25' text-anchor='middle' dy='.3em'%3ELifestyle%3C/text%3E%3C/svg%3E" alt="Lifestyle">
+                                <div class="media-checkbox">
+                                    <input type="checkbox">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="generate-tab">
+                        <div class="ai-generate">
+                            <h3>🤖 AI Creative Generator</h3>
+                            <div class="form-group">
+                                <label>Describe your creative</label>
+                                <textarea placeholder="E.g., A modern product showcase with blue background and professional lighting" rows="4"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Style</label>
+                                <select>
+                                    <option>Professional</option>
+                                    <option>Playful</option>
+                                    <option>Minimalist</option>
+                                    <option>Bold & Colorful</option>
+                                </select>
+                            </div>
+                            <button class="btn-primary">Generate Creative</button>
+                        </div>
+                    </div>
+
+                    <div class="ad-copy-section">
+                        <h3>Ad Copy</h3>
+                        <div class="form-group">
+                            <label>Primary Text</label>
+                            <textarea id="primaryText" placeholder="Write your ad copy here..." rows="3" maxlength="125"></textarea>
+                            <span class="char-count">0/125</span>
+                        </div>
+                        <div class="form-group">
+                            <label>Headline</label>
+                            <input type="text" id="headline" placeholder="Add a headline" maxlength="40">
+                            <span class="char-count">0/40</span>
+                        </div>
+                        <div class="form-group">
+                            <label>Description</label>
+                            <input type="text" id="description" placeholder="Add a description" maxlength="30">
+                            <span class="char-count">0/30</span>
+                        </div>
+                        <div class="form-group">
+                            <label>Call to Action</label>
+                            <select id="cta">
+                                <option>Learn More</option>
+                                <option>Shop Now</option>
+                                <option>Sign Up</option>
+                                <option>Download</option>
+                                <option>Get Offer</option>
+                                <option>Contact Us</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Website URL</label>
+                            <input type="url" id="websiteUrl" placeholder="https://example.com">
+                        </div>
+                    </div>
+
+                    <div class="placement-section">
+                        <h3>Placements</h3>
+                        <div class="placement-options">
+                            <label>
+                                <input type="checkbox" checked> Facebook Feed
+                            </label>
+                            <label>
+                                <input type="checkbox" checked> Facebook Stories
+                            </label>
+                            <label>
+                                <input type="checkbox" checked> Instagram Feed
+                            </label>
+                            <label>
+                                <input type="checkbox" checked> Instagram Stories
+                            </label>
+                            <label>
+                                <input type="checkbox"> Messenger
+                            </label>
+                            <label>
+                                <input type="checkbox"> Audience Network
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="btn-secondary" onclick="prevStep()">Back</button>
+                    <button class="btn-primary btn-next" onclick="nextStep()">Next: Preview</button>
+                </div>
+            </section>
+
+            <!-- Step 4: Preview & Launch -->
+            <section class="step-content" id="step4">
+                <h2>Preview & Launch</h2>
+                <div class="preview-container">
+                    <div class="preview-sidebar">
+                        <h3>Campaign Summary</h3>
+                        <div class="summary-item">
+                            <label>Campaign Name:</label>
+                            <span id="previewName">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <label>Objective:</label>
+                            <span id="previewObjective">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <label>Budget:</label>
+                            <span id="previewBudget">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <label>Audience:</label>
+                            <span id="previewAudience">4.2M - 5.8M people</span>
+                        </div>
+                        <div class="summary-item">
+                            <label>Duration:</label>
+                            <span id="previewDuration">-</span>
+                        </div>
+
+                        <div class="estimated-results">
+                            <h4>Estimated Daily Results</h4>
+                            <div class="result-metric">
+                                <span>Reach:</span>
+                                <strong>2,500 - 5,000</strong>
+                            </div>
+                            <div class="result-metric">
+                                <span>Impressions:</span>
+                                <strong>4,000 - 8,000</strong>
+                            </div>
+                            <div class="result-metric">
+                                <span>Clicks:</span>
+                                <strong>80 - 200</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="preview-main">
+                        <div class="device-selector">
+                            <button class="device-btn active" data-device="mobile">📱 Mobile</button>
+                            <button class="device-btn" data-device="desktop">💻 Desktop</button>
+                        </div>
+
+                        <div class="placement-previews">
+                            <!-- Facebook Feed Preview -->
+                            <div class="preview-card">
+                                <h4>Facebook Feed</h4>
+                                <div class="device-mockup mobile">
+                                    <div class="fb-post">
+                                        <div class="post-header">
+                                            <div class="profile-pic"></div>
+                                            <div class="post-info">
+                                                <h5>Your Business Name</h5>
+                                                <span>Sponsored</span>
+                                            </div>
+                                        </div>
+                                        <div class="post-text" id="previewPrimaryText">Your ad copy will appear here...</div>
+                                        <div class="post-image">
+                                            <img id="previewImage1" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Crect fill='%23E4E6EB' width='400' height='400'/%3E%3Ctext fill='%23666' font-size='24' x='50%25' y='50%25' text-anchor='middle' dy='.3em'%3EYour Creative%3C/text%3E%3C/svg%3E" alt="Preview">
+                                        </div>
+                                        <div class="post-footer">
+                                            <div class="post-cta">
+                                                <h6 id="previewHeadline1">Your Headline</h6>
+                                                <p id="previewDescription1">Your description</p>
+                                                <button class="cta-button" id="previewCTA1">Learn More</button>
+                                            </div>
+                                        </div>
+                                        <div class="post-actions">
+                                            <span>👍 Like</span>
+                                            <span>💬 Comment</span>
+                                            <span>↗️ Share</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Instagram Feed Preview -->
+                            <div class="preview-card">
+                                <h4>Instagram Feed</h4>
+                                <div class="device-mockup mobile">
+                                    <div class="ig-post">
+                                        <div class="post-header">
+                                            <div class="profile-pic"></div>
+                                            <div class="post-info">
+                                                <h5>yourbusiness</h5>
+                                                <span>Sponsored</span>
+                                            </div>
+                                        </div>
+                                        <div class="post-image">
+                                            <img id="previewImage2" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Crect fill='%23E4E6EB' width='400' height='400'/%3E%3Ctext fill='%23666' font-size='24' x='50%25' y='50%25' text-anchor='middle' dy='.3em'%3EYour Creative%3C/text%3E%3C/svg%3E" alt="Preview">
+                                        </div>
+                                        <div class="post-actions">
+                                            <span>❤️</span>
+                                            <span>💬</span>
+                                            <span>📤</span>
+                                            <span style="margin-left: auto">🔖</span>
+                                        </div>
+                                        <div class="post-text">
+                                            <strong>yourbusiness</strong> <span id="previewPrimaryText2">Your ad copy will appear here...</span>
+                                        </div>
+                                        <button class="cta-button" id="previewCTA2">Learn More</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Stories Preview -->
+                            <div class="preview-card">
+                                <h4>Stories (FB & IG)</h4>
+                                <div class="device-mockup mobile story">
+                                    <div class="story-container">
+                                        <div class="story-header">
+                                            <div class="profile-pic"></div>
+                                            <span>Your Business</span>
+                                            <span class="sponsored-label">Sponsored</span>
+                                        </div>
+                                        <div class="story-content">
+                                            <img id="previewImage3" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='533'%3E%3Crect fill='%23000' width='300' height='533'/%3E%3Ctext fill='%23fff' font-size='20' x='50%25' y='50%25' text-anchor='middle' dy='.3em'%3EYour Story Creative%3C/text%3E%3C/svg%3E" alt="Story Preview">
+                                        </div>
+                                        <div class="story-footer">
+                                            <button class="cta-button" id="previewCTA3">Swipe Up</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="btn-secondary" onclick="prevStep()">Back</button>
+                    <button class="btn-success" onclick="launchCampaign()">🚀 Launch Campaign</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Success Modal -->
+        <div class="modal" id="successModal">
+            <div class="modal-content">
+                <div class="success-icon">✓</div>
+                <h2>Campaign Launched Successfully!</h2>
+                <p>Your campaign is now live and will start delivering within the next few hours.</p>
+                <div class="campaign-id">Campaign ID: MC-2026-<span id="campaignId"></span></div>
+                <button class="btn-primary" onclick="closeModal()">View in Ads Manager</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
